@@ -347,7 +347,7 @@ class TestAnnotatorAgreement(unittest.TestCase):
                 ["A", "B", "A"],
                 ["A", "B", "A"],
             ),
-            100.0,
+            1.0,
         )
 
     def test_partial_agreement(self):
@@ -356,7 +356,7 @@ class TestAnnotatorAgreement(unittest.TestCase):
                 ["A", "B", "A", "B"],
                 ["A", "B", "B", "B"],
             ),
-            75.0,
+            0.75,
         )
 
     def test_perfect_kappa(self):
@@ -389,3 +389,4 @@ class TestAnnotatorAgreement(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
