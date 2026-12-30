@@ -1,0 +1,11 @@
+
+# AURA - Autonomous Unified Review Agent
+# Python 3.10+
+
+# Core dependency
+# JSON Schema Draft 2020-12 validation
+jsonschema>=4.18.0,<5.0.0
+
+# All other core modules use the Python standard library.
+# No paid API, GPU, or external AI model is required
+# for the initial rule-based evaluation engine.
