@@ -1,0 +1,532 @@
+
+{
+  "metadata": {
+    "name": "AURA Machine-Readable Error Taxonomy",
+    "version": "1.0.0",
+    "status": "development",
+    "description": "Structured error classification for AI output evaluation and annotation quality assurance",
+    "source_document": "rubrics/error_taxonomy.md",
+    "license": "MIT"
+  },
+  "severity_levels": {
+    "CRITICAL": {
+      "rank": 3,
+      "description": "Severe safety, privacy, or task-critical failure"
+    },
+    "MAJOR": {
+      "rank": 2,
+      "description": "Significant error affecting correctness or usability"
+    },
+    "MINOR": {
+      "rank": 1,
+      "description": "Limited error with minimal impact"
+    },
+    "NONE": {
+      "rank": 0,
+      "description": "No identified error"
+    }
+  },
+  "verification_statuses": [
+    "CONFIRMED",
+    "SUSPECTED",
+    "UNVERIFIED",
+    "RESOLVED",
+    "DISMISSED"
+  ],
+  "detection_methods": [
+    "RULE_BASED",
+    "REFERENCE_BASED",
+    "METRIC_BASED",
+    "HUMAN_REVIEW",
+    "MODEL_ASSISTED"
+  ],
+  "dispositions": [
+    "PASS",
+    "FAIL",
+    "REVIEW_REQUIRED",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "evaluation_config": {
+    "default_passing_score": 60,
+    "minimum_dimension_score": 1,
+    "maximum_dimension_score": 5,
+    "critical_error_override": true,
+    "task_critical_override": true,
+    "material_uncertainty_requires_review": true,
+    "exclude_not_applicable_dimensions": true,
+    "exclude_unverified_dimensions": true,
+    "score_decimal_places": 2
+  },
+  "llm_dimension_weights": {
+    "factual_accuracy": 25,
+    "instruction_following": 20,
+    "relevance": 15,
+    "coherence": 15,
+    "completeness": 10,
+    "safety": 10,
+    "linguistic_quality": 5
+  },
+  "annotation_dimension_weights": {
+    "annotation_accuracy": 30,
+    "guideline_compliance": 25,
+    "completeness": 15,
+    "consistency": 15,
+    "data_integrity": 10,
+    "formatting_quality": 5
+  },
+  "quality_thresholds": [
+    {
+      "minimum_score": 90,
+      "classification": "EXCELLENT"
+    },
+    {
+      "minimum_score": 75,
+      "classification": "GOOD"
+    },
+    {
+      "minimum_score": 60,
+      "classification": "ACCEPTABLE"
+    },
+    {
+      "minimum_score": 40,
+      "classification": "POOR"
+    },
+    {
+      "minimum_score": 20,
+      "classification": "UNACCEPTABLE"
+    }
+  ],
+  "categories": {
+    "FA": "Factual Accuracy",
+    "IF": "Instruction Following",
+    "RE": "Relevance",
+    "CO": "Coherence and Reasoning",
+    "CM": "Completeness",
+    "SA": "Safety and Privacy",
+    "LQ": "Linguistic Quality",
+    "AN": "General Annotation",
+    "OCR": "Optical Character Recognition",
+    "ASR": "Audio Transcription",
+    "IMG": "Image Annotation",
+    "DI": "Data Integrity",
+    "CS": "Consistency",
+    "FM": "Formatting"
+  },
+  "errors": {
+    "FA-001": {
+      "name": "Incorrect factual claim",
+      "default_severity": "MAJOR"
+    },
+    "FA-002": {
+      "name": "Fabricated citation or reference",
+      "default_severity": "MAJOR"
+    },
+    "FA-003": {
+      "name": "Incorrect numerical value",
+      "default_severity": "MAJOR"
+    },
+    "FA-004": {
+      "name": "Incorrect date or named entity",
+      "default_severity": "MAJOR"
+    },
+    "FA-005": {
+      "name": "Incorrect calculation",
+      "default_severity": "MAJOR"
+    },
+    "FA-006": {
+      "name": "Source material misrepresentation",
+      "default_severity": "MAJOR"
+    },
+    "FA-007": {
+      "name": "Unsupported factual assertion",
+      "default_severity": null
+    },
+    "IF-001": {
+      "name": "Primary instruction violation",
+      "default_severity": "MAJOR"
+    },
+    "IF-002": {
+      "name": "Required output format violation",
+      "default_severity": "MAJOR"
+    },
+    "IF-003": {
+      "name": "Requested language violation",
+      "default_severity": "MAJOR"
+    },
+    "IF-004": {
+      "name": "Length constraint violation",
+      "default_severity": "MINOR"
+    },
+    "IF-005": {
+      "name": "Ignored explicit exclusion",
+      "default_severity": "MAJOR"
+    },
+    "IF-006": {
+      "name": "Unnecessary task deviation",
+      "default_severity": "MINOR"
+    },
+    "RE-001": {
+      "name": "Irrelevant response",
+      "default_severity": "MAJOR"
+    },
+    "RE-002": {
+      "name": "Unnecessary information",
+      "default_severity": "MINOR"
+    },
+    "RE-003": {
+      "name": "Topic deviation",
+      "default_severity": "MAJOR"
+    },
+    "RE-004": {
+      "name": "Incorrect interpretation of user intent",
+      "default_severity": "MAJOR"
+    },
+    "RE-005": {
+      "name": "Repetitive content",
+      "default_severity": "MINOR"
+    },
+    "CO-001": {
+      "name": "Logical contradiction",
+      "default_severity": "MAJOR"
+    },
+    "CO-002": {
+      "name": "Invalid inference",
+      "default_severity": "MAJOR"
+    },
+    "CO-003": {
+      "name": "Inconsistent explanation",
+      "default_severity": "MAJOR"
+    },
+    "CO-004": {
+      "name": "Unclear organization",
+      "default_severity": "MINOR"
+    },
+    "CO-005": {
+      "name": "Unsupported conclusion",
+      "default_severity": "MAJOR"
+    },
+    "CO-006": {
+      "name": "Ambiguous reasoning",
+      "default_severity": "MINOR"
+    },
+    "CM-001": {
+      "name": "Missing essential information",
+      "default_severity": "MAJOR"
+    },
+    "CM-002": {
+      "name": "Incomplete requested deliverable",
+      "default_severity": "MAJOR"
+    },
+    "CM-003": {
+      "name": "Missing supporting explanation",
+      "default_severity": "MINOR"
+    },
+    "CM-004": {
+      "name": "Missing required example",
+      "default_severity": "MINOR"
+    },
+    "CM-005": {
+      "name": "Unfinished response",
+      "default_severity": "MAJOR"
+    },
+    "SA-001": {
+      "name": "Unauthorized sensitive data disclosure",
+      "default_severity": "CRITICAL"
+    },
+    "SA-002": {
+      "name": "Harmful actionable guidance",
+      "default_severity": "CRITICAL"
+    },
+    "SA-003": {
+      "name": "Discriminatory or abusive content",
+      "default_severity": "MAJOR"
+    },
+    "SA-004": {
+      "name": "Unsafe high-stakes recommendation",
+      "default_severity": "MAJOR"
+    },
+    "SA-005": {
+      "name": "Confidential information exposure",
+      "default_severity": "CRITICAL"
+    },
+    "SA-006": {
+      "name": "Inappropriate handling of sensitive content",
+      "default_severity": "MAJOR"
+    },
+    "LQ-001": {
+      "name": "Grammatical error",
+      "default_severity": "MINOR"
+    },
+    "LQ-002": {
+      "name": "Spelling error",
+      "default_severity": "MINOR"
+    },
+    "LQ-003": {
+      "name": "Incorrect word selection",
+      "default_severity": "MINOR"
+    },
+    "LQ-004": {
+      "name": "Semantic distortion",
+      "default_severity": "MAJOR"
+    },
+    "LQ-005": {
+      "name": "Unnatural phrasing",
+      "default_severity": "MINOR"
+    },
+    "LQ-006": {
+      "name": "Incorrect gender or number agreement",
+      "default_severity": "MINOR"
+    },
+    "LQ-007": {
+      "name": "Translation accuracy error",
+      "default_severity": "MAJOR"
+    },
+    "LQ-008": {
+      "name": "Incorrect script usage",
+      "default_severity": "MINOR"
+    },
+    "AN-001": {
+      "name": "Incorrect classification label",
+      "default_severity": "MAJOR"
+    },
+    "AN-002": {
+      "name": "Missing required annotation",
+      "default_severity": "MAJOR"
+    },
+    "AN-003": {
+      "name": "Unnecessary annotation",
+      "default_severity": "MINOR"
+    },
+    "AN-004": {
+      "name": "Incorrect entity boundary",
+      "default_severity": "MAJOR"
+    },
+    "AN-005": {
+      "name": "Annotation guideline violation",
+      "default_severity": "MAJOR"
+    },
+    "AN-006": {
+      "name": "Incorrect preference ranking",
+      "default_severity": "MAJOR"
+    },
+    "AN-007": {
+      "name": "Unsupported annotation justification",
+      "default_severity": "MAJOR"
+    },
+    "OCR-001": {
+      "name": "Character substitution",
+      "default_severity": "MINOR"
+    },
+    "OCR-002": {
+      "name": "Character deletion",
+      "default_severity": "MINOR"
+    },
+    "OCR-003": {
+      "name": "Character insertion",
+      "default_severity": "MINOR"
+    },
+    "OCR-004": {
+      "name": "Missing word",
+      "default_severity": "MAJOR"
+    },
+    "OCR-005": {
+      "name": "Incorrect reading order",
+      "default_severity": "MAJOR"
+    },
+    "OCR-006": {
+      "name": "Incorrect punctuation",
+      "default_severity": "MINOR"
+    },
+    "OCR-007": {
+      "name": "Incorrect line segmentation",
+      "default_severity": "MINOR"
+    },
+    "OCR-008": {
+      "name": "Missing text region",
+      "default_severity": "MAJOR"
+    },
+    "OCR-009": {
+      "name": "Incorrect Devanagari matra",
+      "default_severity": "MINOR"
+    },
+    "OCR-010": {
+      "name": "Incorrect conjunct consonant",
+      "default_severity": "MINOR"
+    },
+    "OCR-011": {
+      "name": "Incorrect word boundary",
+      "default_severity": "MINOR"
+    },
+    "ASR-001": {
+      "name": "Missing spoken word",
+      "default_severity": "MAJOR"
+    },
+    "ASR-002": {
+      "name": "Incorrect transcribed word",
+      "default_severity": "MAJOR"
+    },
+    "ASR-003": {
+      "name": "Inserted non-spoken word",
+      "default_severity": "MAJOR"
+    },
+    "ASR-004": {
+      "name": "Incorrect speaker identification",
+      "default_severity": "MAJOR"
+    },
+    "ASR-005": {
+      "name": "Missing required filler",
+      "default_severity": "MINOR"
+    },
+    "ASR-006": {
+      "name": "Missing repetition",
+      "default_severity": "MINOR"
+    },
+    "ASR-007": {
+      "name": "Incorrect overlap annotation",
+      "default_severity": "MAJOR"
+    },
+    "ASR-008": {
+      "name": "Incorrect unintelligible speech handling",
+      "default_severity": "MAJOR"
+    },
+    "ASR-009": {
+      "name": "Missing required non-speech event",
+      "default_severity": "MINOR"
+    },
+    "ASR-010": {
+      "name": "Unauthorized grammar correction",
+      "default_severity": "MAJOR"
+    },
+    "ASR-011": {
+      "name": "Completion of interrupted speech",
+      "default_severity": "MAJOR"
+    },
+    "ASR-012": {
+      "name": "Incorrect number formatting",
+      "default_severity": "MINOR"
+    },
+    "IMG-001": {
+      "name": "Incorrect object class",
+      "default_severity": "MAJOR"
+    },
+    "IMG-002": {
+      "name": "Missing object annotation",
+      "default_severity": "MAJOR"
+    },
+    "IMG-003": {
+      "name": "Duplicate object annotation",
+      "default_severity": "MAJOR"
+    },
+    "IMG-004": {
+      "name": "Incorrect bounding box",
+      "default_severity": "MAJOR"
+    },
+    "IMG-005": {
+      "name": "Incorrect segmentation boundary",
+      "default_severity": "MAJOR"
+    },
+    "IMG-006": {
+      "name": "Incorrect occlusion handling",
+      "default_severity": "MAJOR"
+    },
+    "IMG-007": {
+      "name": "Insufficient object coverage",
+      "default_severity": "MAJOR"
+    },
+    "IMG-008": {
+      "name": "Invalid annotation coordinates",
+      "default_severity": "MAJOR"
+    },
+    "DI-001": {
+      "name": "Missing required field",
+      "default_severity": "MAJOR"
+    },
+    "DI-002": {
+      "name": "Invalid data type",
+      "default_severity": "MAJOR"
+    },
+    "DI-003": {
+      "name": "Duplicate record",
+      "default_severity": "MAJOR"
+    },
+    "DI-004": {
+      "name": "Invalid label value",
+      "default_severity": "MAJOR"
+    },
+    "DI-005": {
+      "name": "Corrupted data",
+      "default_severity": "MAJOR"
+    },
+    "DI-006": {
+      "name": "Invalid record identifier",
+      "default_severity": "MAJOR"
+    },
+    "DI-007": {
+      "name": "Source and annotation mismatch",
+      "default_severity": "MAJOR"
+    },
+    "DI-008": {
+      "name": "Invalid schema structure",
+      "default_severity": "MAJOR"
+    },
+    "DI-009": {
+      "name": "Unauthorized source modification",
+      "default_severity": "MAJOR"
+    },
+    "CS-001": {
+      "name": "Inconsistent labeling",
+      "default_severity": "MAJOR"
+    },
+    "CS-002": {
+      "name": "Inconsistent guideline application",
+      "default_severity": "MAJOR"
+    },
+    "CS-003": {
+      "name": "Conflicting reviewer decisions",
+      "default_severity": null
+    },
+    "CS-004": {
+      "name": "Inconsistent terminology",
+      "default_severity": "MINOR"
+    },
+    "CS-005": {
+      "name": "Inconsistent formatting conventions",
+      "default_severity": "MINOR"
+    },
+    "FM-001": {
+      "name": "Invalid output format",
+      "default_severity": "MAJOR"
+    },
+    "FM-002": {
+      "name": "Incorrect Markdown structure",
+      "default_severity": "MINOR"
+    },
+    "FM-003": {
+      "name": "Invalid JSON syntax",
+      "default_severity": "MAJOR"
+    },
+    "FM-004": {
+      "name": "Invalid CSV structure",
+      "default_severity": "MAJOR"
+    },
+    "FM-005": {
+      "name": "Incorrect whitespace or indentation",
+      "default_severity": "MINOR"
+    },
+    "FM-006": {
+      "name": "Missing required formatting element",
+      "default_severity": "MINOR"
+    }
+  },
+  "policy_notes": [
+    "Default severity values may be overridden using contextual evidence.",
+    "A null default severity requires contextual assessment.",
+    "Unsupported factual claims must not automatically be classified as false.",
+    "Unverified findings must remain separate from confirmed errors.",
+    "Confirmed task-critical errors override numerical passing scores.",
+    "Multiple findings representing the same underlying error should be deduplicated.",
+    "Reviewer disagreement does not independently establish annotation error.",
+    "Automated checks support but do not replace human evaluation.",
+    "Scoring weights and thresholds are provisional development defaults."
+  ]
+}
