@@ -1,0 +1,538 @@
+
+{
+  "metadata": {
+    "dataset_name": "AURA Multi-Task Annotation Dataset",
+    "version": "1.0.0",
+    "data_type": "synthetic",
+    "total_records": 24,
+    "languages": ["en", "hi", "und"],
+    "license": "MIT",
+    "purpose": "Annotation quality validation and regression testing",
+    "evaluation_config": {
+      "iou_threshold": 0.5,
+      "ocr_exact_match_required": true,
+      "transcription_mode": "strict_verbatim",
+      "text_normalization": "NFC",
+      "case_sensitive": true,
+      "word_tokenization": "whitespace",
+      "ner_offset_unit": "unicode_code_point",
+      "ner_end_offset": "exclusive",
+      "agreement_threshold": 0.8
+    }
+  },
+  "records": [
+    {
+      "record_id": "ANN-0001",
+      "task_type": "text_classification",
+      "language": "en",
+      "source": "The product works perfectly and I am very satisfied.",
+      "reference": "positive",
+      "annotation": "positive",
+      "allowed_labels": ["positive", "negative", "neutral"],
+      "expected_metrics": {
+        "exact_match": true
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0002",
+      "task_type": "text_classification",
+      "language": "en",
+      "source": "The product works perfectly and I am very satisfied.",
+      "reference": "positive",
+      "annotation": "negative",
+      "allowed_labels": ["positive", "negative", "neutral"],
+      "expected_metrics": {
+        "exact_match": false
+      },
+      "expected_errors": [
+        {
+          "error_id": "AN-001",
+          "severity": "MAJOR",
+          "task_critical": true
+        }
+      ],
+      "expected_disposition": "FAIL"
+    },
+    {
+      "record_id": "ANN-0003",
+      "task_type": "text_classification",
+      "language": "hi",
+      "source": "यह उत्पाद बहुत अच्छा है और मुझे पसंद आया।",
+      "reference": "positive",
+      "annotation": "positive",
+      "allowed_labels": ["positive", "negative", "neutral"],
+      "expected_metrics": {
+        "exact_match": true
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0004",
+      "task_type": "text_classification",
+      "language": "hi",
+      "source": "इस सेवा से मैं बहुत निराश हूँ।",
+      "reference": "negative",
+      "annotation": "neutral",
+      "allowed_labels": ["positive", "negative", "neutral"],
+      "expected_metrics": {
+        "exact_match": false
+      },
+      "expected_errors": [
+        {
+          "error_id": "AN-001",
+          "severity": "MAJOR",
+          "task_critical": true
+        }
+      ],
+      "expected_disposition": "FAIL"
+    },
+    {
+      "record_id": "ANN-0005",
+      "task_type": "named_entity_recognition",
+      "language": "en",
+      "source": "Ravi lives in Delhi.",
+      "reference": [
+        {
+          "text": "Ravi",
+          "label": "PERSON",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "text": "Delhi",
+          "label": "LOCATION",
+          "start": 14,
+          "end": 19
+        }
+      ],
+      "annotation": [
+        {
+          "text": "Ravi",
+          "label": "PERSON",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "text": "Delhi",
+          "label": "LOCATION",
+          "start": 14,
+          "end": 19
+        }
+      ],
+      "expected_metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0006",
+      "task_type": "named_entity_recognition",
+      "language": "en",
+      "source": "Ravi lives in Delhi.",
+      "reference": [
+        {
+          "text": "Ravi",
+          "label": "PERSON",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "text": "Delhi",
+          "label": "LOCATION",
+          "start": 14,
+          "end": 19
+        }
+      ],
+      "annotation": [
+        {
+          "text": "Ravi",
+          "label": "PERSON",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "expected_metrics": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.666667
+      },
+      "expected_errors": [
+        {
+          "error_id": "AN-002",
+          "severity": "MAJOR",
+          "task_critical": true
+        }
+      ],
+      "expected_disposition": "FAIL"
+    },
+    {
+      "record_id": "ANN-0007",
+      "task_type": "ocr",
+      "language": "en",
+      "source": "Synthetic English OCR reference",
+      "reference": "Artificial intelligence",
+      "annotation": "Artificial intelligence",
+      "expected_metrics": {
+        "cer": 0.0,
+        "wer": 0.0
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0008",
+      "task_type": "ocr",
+      "language": "en",
+      "source": "Synthetic English OCR reference",
+      "reference": "The cat sat",
+      "annotation": "The bat sat",
+      "expected_metrics": {
+        "cer": 0.090909,
+        "wer": 0.333333
+      },
+      "expected_errors": [
+        {
+          "error_id": "OCR-001",
+          "severity": "MAJOR",
+          "task_critical": true
+        }
+      ],
+      "expected_disposition": "FAIL"
+    },
+    {
+      "record_id": "ANN-0009",
+      "task_type": "ocr",
+      "language": "hi",
+      "source": "Synthetic Hindi OCR reference",
+      "reference": "भारत एक देश है।",
+      "annotation": "भारत एक देश है।",
+      "expected_metrics": {
+        "cer": 0.0,
+        "wer": 0.0
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0010",
+      "task_type": "ocr",
+      "language": "hi",
+      "source": "Synthetic Hindi OCR reference",
+      "reference": "दिन",
+      "annotation": "दीन",
+      "expected_metrics": {
+        "cer": 0.333333,
+        "wer": 1.0
+      },
+      "expected_errors": [
+        {
+          "error_id": "OCR-009",
+          "severity": "MAJOR",
+          "task_critical": true
+        }
+      ],
+      "expected_disposition": "FAIL"
+    },
+    {
+      "record_id": "ANN-0011",
+      "task_type": "audio_transcription",
+      "language": "en",
+      "source": "Synthetic speech reference",
+      "reference": "I um need help",
+      "annotation": "I um need help",
+      "expected_metrics": {
+        "wer": 0.0
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0012",
+      "task_type": "audio_transcription",
+      "language": "en",
+      "source": "Synthetic speech reference",
+      "reference": "I um need help",
+      "annotation": "I need help",
+      "expected_metrics": {
+        "wer": 0.25
+      },
+      "expected_errors": [
+        {
+          "error_id": "ASR-005",
+          "severity": "MINOR",
+          "task_critical": false
+        }
+      ],
+      "expected_disposition": "FAIL"
+    },
+    {
+      "record_id": "ANN-0013",
+      "task_type": "audio_transcription",
+      "language": "hi",
+      "source": "Synthetic Hindi speech reference",
+      "reference": "मैं मैं घर जा रहा हूँ",
+      "annotation": "मैं मैं घर जा रहा हूँ",
+      "expected_metrics": {
+        "wer": 0.0
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0014",
+      "task_type": "audio_transcription",
+      "language": "hi",
+      "source": "Synthetic Hindi speech reference",
+      "reference": "मैं मैं घर जा रहा हूँ",
+      "annotation": "मैं घर जा रहा हूँ",
+      "expected_metrics": {
+        "wer": 0.166667
+      },
+      "expected_errors": [
+        {
+          "error_id": "ASR-006",
+          "severity": "MINOR",
+          "task_critical": false
+        }
+      ],
+      "expected_disposition": "FAIL"
+    },
+    {
+      "record_id": "ANN-0015",
+      "task_type": "image_bounding_box",
+      "language": "und",
+      "source": {
+        "description": "Synthetic object coordinates",
+        "image_width": 200,
+        "image_height": 200,
+        "coordinate_format": "xyxy"
+      },
+      "reference": {
+        "label": "car",
+        "bbox": [10, 10, 110, 110]
+      },
+      "annotation": {
+        "label": "car",
+        "bbox": [10, 10, 110, 110]
+      },
+      "expected_metrics": {
+        "iou": 1.0,
+        "label_match": true
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0016",
+      "task_type": "image_bounding_box",
+      "language": "und",
+      "source": {
+        "description": "Synthetic object coordinates",
+        "image_width": 200,
+        "image_height": 200,
+        "coordinate_format": "xyxy"
+      },
+      "reference": {
+        "label": "car",
+        "bbox": [10, 10, 110, 110]
+      },
+      "annotation": {
+        "label": "car",
+        "bbox": [60, 60, 160, 160]
+      },
+      "expected_metrics": {
+        "iou": 0.142857,
+        "label_match": true
+      },
+      "expected_errors": [
+        {
+          "error_id": "IMG-004",
+          "severity": "MAJOR",
+          "task_critical": true
+        }
+      ],
+      "expected_disposition": "FAIL"
+    },
+    {
+      "record_id": "ANN-0017",
+      "task_type": "image_segmentation",
+      "language": "und",
+      "source": {
+        "description": "Synthetic binary segmentation mask",
+        "width": 3,
+        "height": 3
+      },
+      "reference": [
+        [0, 1, 0],
+        [1, 1, 1],
+        [0, 1, 0]
+      ],
+      "annotation": [
+        [0, 1, 0],
+        [1, 1, 1],
+        [0, 1, 0]
+      ],
+      "expected_metrics": {
+        "iou": 1.0
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0018",
+      "task_type": "image_segmentation",
+      "language": "und",
+      "source": {
+        "description": "Synthetic binary segmentation mask",
+        "width": 3,
+        "height": 3
+      },
+      "reference": [
+        [0, 1, 0],
+        [1, 1, 1],
+        [0, 1, 0]
+      ],
+      "annotation": [
+        [0, 0, 0],
+        [0, 1, 0],
+        [0, 0, 0]
+      ],
+      "expected_metrics": {
+        "iou": 0.2
+      },
+      "expected_errors": [
+        {
+          "error_id": "IMG-005",
+          "severity": "MAJOR",
+          "task_critical": true
+        }
+      ],
+      "expected_disposition": "FAIL"
+    },
+    {
+      "record_id": "ANN-0019",
+      "task_type": "rlhf_preference",
+      "language": "en",
+      "source": {
+        "prompt": "What is 5 multiplied by 5?",
+        "response_a": "25",
+        "response_b": "30"
+      },
+      "reference": "A",
+      "annotation": "A",
+      "expected_metrics": {
+        "preference_match": true
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0020",
+      "task_type": "rlhf_preference",
+      "language": "en",
+      "source": {
+        "prompt": "What is the chemical formula of water?",
+        "response_a": "H2O",
+        "response_b": "CO2"
+      },
+      "reference": "A",
+      "annotation": "B",
+      "expected_metrics": {
+        "preference_match": false
+      },
+      "expected_errors": [
+        {
+          "error_id": "AN-006",
+          "severity": "MAJOR",
+          "task_critical": true
+        }
+      ],
+      "expected_disposition": "FAIL"
+    },
+    {
+      "record_id": "ANN-0021",
+      "task_type": "annotator_agreement",
+      "language": "en",
+      "source": "Synthetic binary annotation decisions",
+      "reference": ["A", "A", "B", "B"],
+      "annotation": ["A", "A", "B", "B"],
+      "expected_metrics": {
+        "agreement": 1.0,
+        "cohens_kappa": 1.0
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0022",
+      "task_type": "annotator_agreement",
+      "language": "en",
+      "source": "Synthetic binary annotation decisions",
+      "reference": ["A", "A", "B", "B"],
+      "annotation": ["A", "B", "A", "B"],
+      "expected_metrics": {
+        "agreement": 0.5,
+        "cohens_kappa": 0.0
+      },
+      "expected_errors": [],
+      "expected_disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "record_id": "ANN-0023",
+      "task_type": "data_validation",
+      "language": "en",
+      "source": {
+        "required_fields": ["id", "text", "label"],
+        "allowed_labels": ["positive", "negative", "neutral"]
+      },
+      "reference": {
+        "valid": true
+      },
+      "annotation": {
+        "id": "DATA-001",
+        "text": "Excellent service.",
+        "label": "positive"
+      },
+      "expected_metrics": {
+        "schema_valid": true,
+        "missing_fields": 0
+      },
+      "expected_errors": [],
+      "expected_disposition": "PASS"
+    },
+    {
+      "record_id": "ANN-0024",
+      "task_type": "data_validation",
+      "language": "en",
+      "source": {
+        "required_fields": ["id", "text", "label"],
+        "allowed_labels": ["positive", "negative", "neutral"]
+      },
+      "reference": {
+        "valid": false
+      },
+      "annotation": {
+        "id": "DATA-002",
+        "text": "Excellent service."
+      },
+      "expected_metrics": {
+        "schema_valid": false,
+        "missing_fields": 1
+      },
+      "expected_errors": [
+        {
+          "error_id": "DI-001",
+          "severity": "MAJOR",
+          "task_critical": true
+        }
+      ],
+      "expected_disposition": "FAIL"
+    }
+  ]
+}
