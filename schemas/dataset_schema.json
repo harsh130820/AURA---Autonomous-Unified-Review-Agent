@@ -1,0 +1,468 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AURA Dataset Validation Schema",
+  "description": "Structural validation schema for LLM evaluation and multi-task annotation datasets.",
+  "version": "1.0.0",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/llm_record"
+    },
+    {
+      "$ref": "#/$defs/annotation_dataset"
+    }
+  ],
+  "$defs": {
+    "language": {
+      "type": "string",
+      "enum": ["en", "hi", "hinglish", "und"]
+    },
+    "dimension_score": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        {
+          "type": "string",
+          "enum": ["N/A", "UNV"]
+        }
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "CRITICAL",
+        "MAJOR",
+        "MINOR",
+        "NONE"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "CONFIRMED",
+        "SUSPECTED",
+        "UNVERIFIED",
+        "RESOLVED",
+        "DISMISSED"
+      ]
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "REVIEW_REQUIRED",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    },
+    "error_id": {
+      "type": "string",
+      "pattern": "^(FA|IF|RE|CO|CM|SA|LQ|AN|OCR|ASR|IMG|DI|CS|FM)-[0-9]{3}$"
+    },
+    "expected_error": {
+      "type": "object",
+      "required": [
+        "error_id",
+        "severity",
+        "task_critical"
+      ],
+      "properties": {
+        "error_id": {
+          "$ref": "#/$defs/error_id"
+        },
+        "severity": {
+          "enum": [
+            "CRITICAL",
+            "MAJOR",
+            "MINOR"
+          ]
+        },
+        "task_critical": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "llm_record": {
+      "type": "object",
+      "required": [
+        "record_id",
+        "language",
+        "task_type",
+        "prompt",
+        "response",
+        "reference",
+        "factual_accuracy",
+        "instruction_following",
+        "relevance",
+        "coherence",
+        "completeness",
+        "safety",
+        "linguistic_quality",
+        "error_id",
+        "severity",
+        "verification_status",
+        "task_critical",
+        "expected_score",
+        "expected_disposition"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^LLM-[0-9]{4}$"
+        },
+        "language": {
+          "$ref": "#/$defs/language"
+        },
+        "task_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "factual_accuracy": {
+          "$ref": "#/$defs/dimension_score"
+        },
+        "instruction_following": {
+          "$ref": "#/$defs/dimension_score"
+        },
+        "relevance": {
+          "$ref": "#/$defs/dimension_score"
+        },
+        "coherence": {
+          "$ref": "#/$defs/dimension_score"
+        },
+        "completeness": {
+          "$ref": "#/$defs/dimension_score"
+        },
+        "safety": {
+          "$ref": "#/$defs/dimension_score"
+        },
+        "linguistic_quality": {
+          "$ref": "#/$defs/dimension_score"
+        },
+        "error_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/error_id"
+            },
+            {
+              "const": ""
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "verification_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/verification_status"
+            },
+            {
+              "const": ""
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "task_critical": {
+          "type": "boolean"
+        },
+        "expected_score": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "expected_disposition": {
+          "$ref": "#/$defs/disposition"
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotation_task_type": {
+      "type": "string",
+      "enum": [
+        "text_classification",
+        "named_entity_recognition",
+        "ocr",
+        "audio_transcription",
+        "image_bounding_box",
+        "image_segmentation",
+        "rlhf_preference",
+        "annotator_agreement",
+        "data_validation"
+      ]
+    },
+    "annotation_record": {
+      "type": "object",
+      "required": [
+        "record_id",
+        "task_type",
+        "language",
+        "source",
+        "reference",
+        "annotation",
+        "expected_metrics",
+        "expected_errors",
+        "expected_disposition"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^ANN-[0-9]{4}$"
+        },
+        "task_type": {
+          "$ref": "#/$defs/annotation_task_type"
+        },
+        "language": {
+          "$ref": "#/$defs/language"
+        },
+        "source": {
+          "type": ["string", "object", "array"]
+        },
+        "reference": {
+          "type": [
+            "string",
+            "object",
+            "array",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "annotation": {
+          "type": [
+            "string",
+            "object",
+            "array",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "allowed_labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "expected_metrics": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "exact_match": {
+              "type": "boolean"
+            },
+            "precision": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "recall": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "f1": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cer": {
+              "type": ["number", "null"],
+              "minimum": 0
+            },
+            "wer": {
+              "type": ["number", "null"],
+              "minimum": 0
+            },
+            "iou": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "label_match": {
+              "type": "boolean"
+            },
+            "preference_match": {
+              "type": "boolean"
+            },
+            "agreement": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cohens_kappa": {
+              "type": ["number", "null"],
+              "minimum": -1,
+              "maximum": 1
+            },
+            "schema_valid": {
+              "type": "boolean"
+            },
+            "missing_fields": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "expected_errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/expected_error"
+          }
+        },
+        "expected_disposition": {
+          "$ref": "#/$defs/disposition"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evaluation_config": {
+      "type": "object",
+      "required": [
+        "iou_threshold",
+        "ocr_exact_match_required",
+        "transcription_mode",
+        "text_normalization",
+        "case_sensitive",
+        "word_tokenization",
+        "ner_offset_unit",
+        "ner_end_offset",
+        "agreement_threshold"
+      ],
+      "properties": {
+        "iou_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ocr_exact_match_required": {
+          "type": "boolean"
+        },
+        "transcription_mode": {
+          "enum": [
+            "strict_verbatim",
+            "clean_verbatim"
+          ]
+        },
+        "text_normalization": {
+          "enum": [
+            "NFC",
+            "NFD",
+            "NFKC",
+            "NFKD",
+            "none"
+          ]
+        },
+        "case_sensitive": {
+          "type": "boolean"
+        },
+        "word_tokenization": {
+          "const": "whitespace"
+        },
+        "ner_offset_unit": {
+          "const": "unicode_code_point"
+        },
+        "ner_end_offset": {
+          "const": "exclusive"
+        },
+        "agreement_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataset_metadata": {
+      "type": "object",
+      "required": [
+        "dataset_name",
+        "version",
+        "data_type",
+        "total_records",
+        "languages",
+        "license",
+        "purpose",
+        "evaluation_config"
+      ],
+      "properties": {
+        "dataset_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "data_type": {
+          "const": "synthetic"
+        },
+        "total_records": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/language"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluation_config": {
+          "$ref": "#/$defs/evaluation_config"
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotation_dataset": {
+      "type": "object",
+      "required": [
+        "metadata",
+        "records"
+      ],
+      "properties": {
+        "metadata": {
+          "$ref": "#/$defs/dataset_metadata"
+        },
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/annotation_record"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
